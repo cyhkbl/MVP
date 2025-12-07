@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: market
+      POSTGRES_PASSWORD: market
+      POSTGRES_DB: market
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: >
+      bash -c "pip install -U pip &&
+               pip install -e . &&
+               streamlit run src/app/dashboard.py --server.port=8501 --server.address=0.0.0.0"
+    environment:
+      DB_URL: postgresql+psycopg2://market:market@db:5432/market
+    ports:
+      - "8501:8501"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

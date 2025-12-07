@@ -1,0 +1,25 @@
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE
+.idea/
+.vscode/
+
+# Data / logs
+data/
+*.db
+*.log
+
+# Builds
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
